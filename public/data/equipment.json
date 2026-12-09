@@ -1,0 +1,23 @@
+[
+  {
+    "id": "regulator-001",
+    "name": "Primary regulator",
+    "category": "regulator",
+    "maintenanceIntervalDays": 90,
+    "maintenanceHistory": ["2026-05-17", "2026-08-15"]
+  },
+  {
+    "id": "computer-001",
+    "name": "Backup dive computer",
+    "category": "dive computer",
+    "maintenanceIntervalDays": 60,
+    "maintenanceHistory": ["2026-08-11", "2026-10-10"]
+  },
+  {
+    "id": "bcd-001",
+    "name": "Sidemount BCD",
+    "category": "bcd",
+    "maintenanceIntervalDays": 120,
+    "maintenanceHistory": ["2026-06-03", "2026-10-01"]
+  }
+]
