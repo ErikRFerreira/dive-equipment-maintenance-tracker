@@ -1,70 +1,70 @@
 [
   {
     "id": "regulator-001",
-    "name": "Primary regulator",
+    "name": "Scubapro MK25 EVO",
     "category": "regulator",
     "maintenanceIntervalDays": 90,
     "maintenanceHistory": ["2026-05-17", "2026-08-15"]
   },
   {
     "id": "computer-001",
-    "name": "Backup dive computer",
+    "name": "Suunto Zoop Novo",
     "category": "dive computer",
     "maintenanceIntervalDays": 60,
     "maintenanceHistory": ["2026-08-11", "2026-10-10"]
   },
   {
     "id": "bcd-001",
-    "name": "Sidemount BCD",
+    "name": "XDEEP STEALTH 2.0 TEC",
     "category": "bcd",
     "maintenanceIntervalDays": 120,
     "maintenanceHistory": ["2026-06-03", "2026-10-01"]
   },
   {
     "id": "regulator-002",
-    "name": "Backup regulator",
+    "name": "Aqualung Core",
     "category": "regulator",
     "maintenanceIntervalDays": 90,
     "maintenanceHistory": ["2026-07-01", "2026-09-29"]
   },
   {
     "id": "computer-002",
-    "name": "Primary dive computer",
+    "name": "Shearwater Peregrine",
     "category": "dive computer",
     "maintenanceIntervalDays": 60,
     "maintenanceHistory": ["2026-08-20", "2026-10-19"]
   },
   {
     "id": "bcd-002",
-    "name": "Backplate and wing BCD",
+    "name": "Aqualung Wave",
     "category": "bcd",
     "maintenanceIntervalDays": 120,
     "maintenanceHistory": ["2026-06-15", "2026-10-13"]
   },
   {
     "id": "wetsuit-001",
-    "name": "5mm wetsuit",
+    "name": "Aqualung HydroFlex 5mm",
     "category": "wetsuit",
     "maintenanceIntervalDays": 90,
     "maintenanceHistory": ["2026-07-10", "2026-10-08"]
   },
   {
     "id": "tank-001",
-    "name": "Aluminum dive tank",
+    "name": "Luxfer S80",
     "category": "tank",
     "maintenanceIntervalDays": 365,
     "maintenanceHistory": ["2025-11-15", "2026-11-15"]
   },
   {
     "id": "mask-001",
-    "name": "Dive mask",
+    "name": "Scubapro Synergy Twin",
     "category": "mask",
     "maintenanceIntervalDays": 90,
     "maintenanceHistory": ["2026-07-22", "2026-10-20"]
   },
   {
     "id": "torch-001",
-    "name": "Primary dive torch",
+    "name": "OrcaTorch D710",
     "category": "dive torch",
     "maintenanceIntervalDays": 60,
     "maintenanceHistory": ["2026-08-05", "2026-10-04"]
