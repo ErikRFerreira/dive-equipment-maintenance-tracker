@@ -22,7 +22,7 @@ export function parseEquipment(input: unknown): Equipment {
     typeof name !== 'string' ||
     typeof category !== 'string' ||
     typeof maintenanceIntervalDays !== 'number' ||
-    maintenanceIntervalDays < 0 ||
+    maintenanceIntervalDays <= 0 ||
     !Number.isInteger(maintenanceIntervalDays) ||
     !Array.isArray(maintenanceHistory) ||
     !maintenanceHistory.every(isDateString)

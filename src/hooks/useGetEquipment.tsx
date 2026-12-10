@@ -1,16 +1,16 @@
 import { useEffect, useState } from 'react';
+
 import type { Equipment } from '../types/equipment';
 import { parseEquipmentResponse } from '../validation/equipment';
 
 export function useGetEquipment() {
-  const [isLoading, setIsLoading] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<Error | null>(null);
   const [data, setData] = useState<Equipment[]>([]);
 
   useEffect(() => {
     async function fetchData() {
       try {
-        setIsLoading(true);
         setError(null);
 
         const response = await fetch(

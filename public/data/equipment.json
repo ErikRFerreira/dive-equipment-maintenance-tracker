@@ -19,5 +19,54 @@
     "category": "bcd",
     "maintenanceIntervalDays": 120,
     "maintenanceHistory": ["2026-06-03", "2026-10-01"]
+  },
+  {
+    "id": "regulator-002",
+    "name": "Backup regulator",
+    "category": "regulator",
+    "maintenanceIntervalDays": 90,
+    "maintenanceHistory": ["2026-07-01", "2026-09-29"]
+  },
+  {
+    "id": "computer-002",
+    "name": "Primary dive computer",
+    "category": "dive computer",
+    "maintenanceIntervalDays": 60,
+    "maintenanceHistory": ["2026-08-20", "2026-10-19"]
+  },
+  {
+    "id": "bcd-002",
+    "name": "Backplate and wing BCD",
+    "category": "bcd",
+    "maintenanceIntervalDays": 120,
+    "maintenanceHistory": ["2026-06-15", "2026-10-13"]
+  },
+  {
+    "id": "wetsuit-001",
+    "name": "5mm wetsuit",
+    "category": "wetsuit",
+    "maintenanceIntervalDays": 90,
+    "maintenanceHistory": ["2026-07-10", "2026-10-08"]
+  },
+  {
+    "id": "tank-001",
+    "name": "Aluminum dive tank",
+    "category": "tank",
+    "maintenanceIntervalDays": 365,
+    "maintenanceHistory": ["2025-11-15", "2026-11-15"]
+  },
+  {
+    "id": "mask-001",
+    "name": "Dive mask",
+    "category": "mask",
+    "maintenanceIntervalDays": 90,
+    "maintenanceHistory": ["2026-07-22", "2026-10-20"]
+  },
+  {
+    "id": "torch-001",
+    "name": "Primary dive torch",
+    "category": "dive torch",
+    "maintenanceIntervalDays": 60,
+    "maintenanceHistory": ["2026-08-05", "2026-10-04"]
   }
 ]
