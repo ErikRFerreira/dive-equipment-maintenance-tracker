@@ -5,8 +5,7 @@ import EquipmentItem from './components/EquipmentItem';
 import EquipmentOperations from './components/EquipmentOperations';
 
 function App() {
-  const { isLoading, error, data } = useGetEquipment();
-  console.log(isLoading, error, data);
+  const { isLoading, error, data, completeMaintenance } = useGetEquipment();
 
   return (
     <main>
@@ -19,11 +18,14 @@ function App() {
       {data && (
         <section>
           <EquipmentOperations />
-          <div>
-            <h2 className="text-xl font-bold mb-4">Equipment List</h2>
+          <div className="mt-4">
             <ul className="space-y-2">
               {data.map((item) => (
-                <EquipmentItem key={item.id} equipmentItem={item} />
+                <EquipmentItem
+                  key={item.id}
+                  equipmentItem={item}
+                  onMaintenanceComplete={completeMaintenance}
+                />
               ))}
             </ul>
           </div>

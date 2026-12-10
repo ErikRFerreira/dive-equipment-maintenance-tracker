@@ -11,7 +11,13 @@ import {
   CollapsibleTrigger,
 } from '@/components/ui/collapsible';
 
-function EquipmentItem({ equipmentItem }: { equipmentItem: Equipment }) {
+function EquipmentItem({
+  equipmentItem,
+  onMaintenanceComplete,
+}: {
+  equipmentItem: Equipment;
+  onMaintenanceComplete: (id: string) => void;
+}) {
   const [isOpen, setIsOpen] = useState(false);
   const history = [...equipmentItem.maintenanceHistory].sort().reverse();
   const lastServiced = history[0];
@@ -19,10 +25,6 @@ function EquipmentItem({ equipmentItem }: { equipmentItem: Equipment }) {
     ? addDays(lastServiced, equipmentItem.maintenanceIntervalDays)
     : null;
   const isDue = nextDue !== null && isDateDue(nextDue);
-
-  function handleMaintenanceComplete() {
-    console.log('Mark maintenance complete clicked:', equipmentItem.id);
-  }
 
   return (
     <li>
@@ -95,7 +97,10 @@ function EquipmentItem({ equipmentItem }: { equipmentItem: Equipment }) {
                 </div>
                 {isDue && (
                   <div className="lg:justify-self-end">
-                    <Button type="button" onClick={handleMaintenanceComplete}>
+                    <Button
+                      type="button"
+                      onClick={() => onMaintenanceComplete(equipmentItem.id)}
+                    >
                       Mark maintenance complete
                     </Button>
                   </div>
