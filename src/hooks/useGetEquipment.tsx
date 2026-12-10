@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
 
 import type { Equipment } from '../types/equipment';
-import { addDays, isDateDue, toLocalDateString } from '../utils/date';
+import { toLocalDateString } from '../utils/date';
+import { getMaintenanceStatus } from '../utils/equipment';
 import { parseEquipmentResponse } from '../validation/equipment';
 import { useLocalStorageState } from './useLocalStorage';
 
@@ -50,11 +51,7 @@ export function useGetEquipment() {
       return;
     }
 
-    const lastServiced = [...equipment.maintenanceHistory].sort().at(-1);
-    const nextDue = lastServiced
-      ? addDays(lastServiced, equipment.maintenanceIntervalDays)
-      : null;
-    if (!nextDue || !isDateDue(nextDue)) return;
+    if (!getMaintenanceStatus(equipment).isDue) return;
 
     const today = toLocalDateString(new Date());
     const updated = currentData.map((item) =>

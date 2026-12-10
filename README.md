@@ -7,6 +7,10 @@ exists. Otherwise, it loads the initial list from `public/data/equipment.json`.
 Marking a due item as complete adds today's local date to its service history
 and saves the entire list in that browser.
 
+Select Due to show items whose maintenance is due today or earlier; select it
+again or choose All to show all items. The `filter=due` URL parameter can be
+shared or reloaded, but equipment data remains local to each browser.
+
 Saved lists do not automatically include later changes to the JSON file. Storage
 is specific to the browser; open tabs do not synchronize their displayed lists,
 and data is not synchronized between devices. If saved data cannot be read or a
