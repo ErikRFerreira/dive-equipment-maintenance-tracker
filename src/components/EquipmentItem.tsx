@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { ChevronDown } from 'lucide-react';
 import type { Equipment } from '../types/equipment';
-import { addDays } from '@/utils/date';
+import { addDays, formatDate, isDateDue } from '@/utils/date';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Item, ItemContent, ItemTitle } from '@/components/ui/item';
@@ -18,6 +18,11 @@ function EquipmentItem({ equipmentItem }: { equipmentItem: Equipment }) {
   const nextDue = lastServiced
     ? addDays(lastServiced, equipmentItem.maintenanceIntervalDays)
     : null;
+  const isDue = nextDue !== null && isDateDue(nextDue);
+
+  function handleMaintenanceComplete() {
+    console.log('Mark maintenance complete clicked:', equipmentItem.id);
+  }
 
   return (
     <li>
@@ -35,14 +40,27 @@ function EquipmentItem({ equipmentItem }: { equipmentItem: Equipment }) {
                   <Badge variant="secondary">
                     {equipmentItem.category}
                   </Badge>
+                  {isDue && (
+                    <Badge variant="destructive">DUE</Badge>
+                  )}
                 </div>
                 <div className="flex flex-wrap gap-x-5 gap-y-1 text-xs text-muted-foreground">
                   <Badge variant="outline">
-                    Last serviced: {lastServiced ?? 'Not yet serviced'}
+                    Last serviced:{' '}
+                    {lastServiced ? (
+                      <time dateTime={lastServiced}>{formatDate(lastServiced)}</time>
+                    ) : (
+                      'Not yet serviced'
+                    )}
                   </Badge>
                   {lastServiced && (
                     <Badge variant="outline">
-                      Next due: {nextDue ?? 'Date out of range'}
+                      Next due:{' '}
+                      {nextDue ? (
+                        <time dateTime={nextDue}>{formatDate(nextDue)}</time>
+                      ) : (
+                        'Date out of range'
+                      )}
                     </Badge>
                   )}
                 </div>
@@ -56,7 +74,7 @@ function EquipmentItem({ equipmentItem }: { equipmentItem: Equipment }) {
               </CollapsibleTrigger>
             </div>
             <CollapsibleContent className="mt-4 border-t pt-4">
-              <div className="grid gap-4 sm:grid-cols-2">
+              <div className={`grid gap-4 sm:grid-cols-2 ${isDue ? 'lg:grid-cols-3' : ''}`}>
                 <div>
                   <p className="text-xs font-medium text-muted-foreground">Maintenance interval</p>
                   <p className="mt-1">{equipmentItem.maintenanceIntervalDays} days</p>
@@ -67,7 +85,7 @@ function EquipmentItem({ equipmentItem }: { equipmentItem: Equipment }) {
                     <ul className="mt-1 flex flex-wrap gap-2">
                       {history.map((date, index) => (
                         <li key={`${date}-${index}`} className="rounded-md bg-muted px-2 py-1 text-xs">
-                          <time dateTime={date}>{date}</time>
+                          <time dateTime={date}>{formatDate(date)}</time>
                         </li>
                       ))}
                     </ul>
@@ -75,6 +93,13 @@ function EquipmentItem({ equipmentItem }: { equipmentItem: Equipment }) {
                     <p className="mt-1 text-sm text-muted-foreground">No service history yet.</p>
                   )}
                 </div>
+                {isDue && (
+                  <div className="lg:justify-self-end">
+                    <Button type="button" onClick={handleMaintenanceComplete}>
+                      Mark maintenance complete
+                    </Button>
+                  </div>
+                )}
               </div>
             </CollapsibleContent>
           </Collapsible>
